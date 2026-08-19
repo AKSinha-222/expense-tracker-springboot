@@ -1,6 +1,12 @@
 package com.project2030.expense_tracker;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 
+@Entity
 public class Expense {
+    @Id
+    @GeneratedValue
     private int id;
     private double amount;
     private String category;

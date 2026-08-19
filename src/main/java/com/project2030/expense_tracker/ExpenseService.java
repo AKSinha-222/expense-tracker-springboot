@@ -8,7 +8,7 @@ import java.util.List;
 public class ExpenseService {
 
     private final ExpenseRepository repository;
-    private int nextExpenseId = 1;
+
 
     public ExpenseService(ExpenseRepository repository) {
         this.repository = repository;
@@ -19,10 +19,7 @@ public class ExpenseService {
     }
 
     public Expense addExpense(Expense expense) {
-        expense.setId(nextExpenseId);
-        repository.save(expense);
-        nextExpenseId++;
-        return expense;
+        return repository.save(expense);
     }
 
 }
